@@ -1,0 +1,321 @@
+{
+  "about": "Expected outputs of RawTherapee 5.13's own demosaic functions (scalar path) on synthetic mosaics, from test/oracle. Each .f32.gz file is gzip of the float32 little-endian values stored as four byte planes (every value's byte 0, then byte 1, 2, 3); test/support/fixtures.ts decodes them.",
+  "rawtherapee": "5.13",
+  "scenes": {
+    "composite": {
+      "description": "301x261 RGGB (odd size): Siemens star, zone plate to 0.48 cycles/px, saturated patches, edges every 15 degrees, a flat noisy 80 px tile that Auto threshold finds on its first pass, clipped and near-clip highlights, fine stripes, noise; crosses AMaZE's and RCD's tile seams",
+      "width": 301,
+      "height": 261,
+      "cfa": [
+        0,
+        1,
+        1,
+        2
+      ],
+      "mosaic": "composite.mosaic.f32.gz"
+    },
+    "small-gbrg": {
+      "description": "131x97 GBRG (odd size): star, zone plate, patches, clipped strips, noise and a flat noisy block that Auto threshold finds on its 40 px pass; one tile for every method",
+      "width": 131,
+      "height": 97,
+      "cfa": [
+        1,
+        2,
+        0,
+        1
+      ],
+      "mosaic": "small-gbrg.mosaic.f32.gz"
+    },
+    "small-grbg": {
+      "description": "80x60 GRBG: the small scene, cropped, at a third filter phase",
+      "width": 80,
+      "height": 60,
+      "cfa": [
+        1,
+        0,
+        2,
+        1
+      ],
+      "mosaic": "small-grbg.mosaic.f32.gz"
+    },
+    "small-bggr": {
+      "description": "81x61 BGGR (odd size): the small scene, cropped, at the fourth filter phase",
+      "width": 81,
+      "height": 61,
+      "cfa": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "mosaic": "small-bggr.mosaic.f32.gz"
+    }
+  },
+  "fixtures": [
+    {
+      "scene": "composite",
+      "id": "amaze",
+      "method": "amaze",
+      "params": [],
+      "options": [],
+      "channels": 3,
+      "file": "composite.amaze.f32.gz"
+    },
+    {
+      "scene": "composite",
+      "id": "rcd",
+      "method": "rcd",
+      "params": [],
+      "options": [],
+      "channels": 3,
+      "file": "composite.rcd.f32.gz"
+    },
+    {
+      "scene": "composite",
+      "id": "dual-amaze-auto",
+      "method": "dual-amaze",
+      "params": [
+        20,
+        1
+      ],
+      "options": [],
+      "channels": 3,
+      "file": "composite.dual-amaze-auto.f32.gz",
+      "threshold": 12
+    },
+    {
+      "scene": "composite",
+      "id": "dual-rcd-20",
+      "method": "dual-rcd",
+      "params": [
+        20,
+        0
+      ],
+      "options": [],
+      "channels": 3,
+      "file": "composite.dual-rcd-20.f32.gz",
+      "threshold": 20
+    },
+    {
+      "scene": "composite",
+      "id": "rgb2l",
+      "method": "rgb2l",
+      "params": [],
+      "options": [],
+      "channels": 1,
+      "file": "composite.rgb2l.f32.gz",
+      "input": "composite.amaze.f32.gz"
+    },
+    {
+      "scene": "composite",
+      "id": "blendmask-auto",
+      "method": "blendmask",
+      "params": [
+        20,
+        1
+      ],
+      "options": [],
+      "channels": 1,
+      "file": "composite.blendmask-auto.f32.gz",
+      "input": "composite.rgb2l.f32.gz",
+      "threshold": 12
+    },
+    {
+      "scene": "small-gbrg",
+      "id": "amaze",
+      "method": "amaze",
+      "params": [],
+      "options": [],
+      "channels": 3,
+      "file": "small-gbrg.amaze.f32.gz"
+    },
+    {
+      "scene": "small-gbrg",
+      "id": "amaze-gain2",
+      "method": "amaze",
+      "params": [],
+      "options": [
+        "--gain=2"
+      ],
+      "channels": 3,
+      "file": "small-gbrg.amaze-gain2.f32.gz"
+    },
+    {
+      "scene": "small-gbrg",
+      "id": "rcd",
+      "method": "rcd",
+      "params": [],
+      "options": [],
+      "channels": 3,
+      "file": "small-gbrg.rcd.f32.gz"
+    },
+    {
+      "scene": "small-gbrg",
+      "id": "vng4",
+      "method": "vng4",
+      "params": [],
+      "options": [],
+      "channels": 3,
+      "file": "small-gbrg.vng4.f32.gz"
+    },
+    {
+      "scene": "small-gbrg",
+      "id": "lmmse-0",
+      "method": "lmmse",
+      "params": [
+        0
+      ],
+      "options": [],
+      "channels": 3,
+      "file": "small-gbrg.lmmse-0.f32.gz"
+    },
+    {
+      "scene": "small-gbrg",
+      "id": "lmmse-2",
+      "method": "lmmse",
+      "params": [
+        2
+      ],
+      "options": [],
+      "channels": 3,
+      "file": "small-gbrg.lmmse-2.f32.gz"
+    },
+    {
+      "scene": "small-gbrg",
+      "id": "lmmse-6",
+      "method": "lmmse",
+      "params": [
+        6
+      ],
+      "options": [],
+      "channels": 3,
+      "file": "small-gbrg.lmmse-6.f32.gz"
+    },
+    {
+      "scene": "small-gbrg",
+      "id": "dual-amaze-20",
+      "method": "dual-amaze",
+      "params": [
+        20,
+        0
+      ],
+      "options": [],
+      "channels": 3,
+      "file": "small-gbrg.dual-amaze-20.f32.gz",
+      "threshold": 20
+    },
+    {
+      "scene": "small-gbrg",
+      "id": "dual-rcd-auto",
+      "method": "dual-rcd",
+      "params": [
+        20,
+        1
+      ],
+      "options": [],
+      "channels": 3,
+      "file": "small-gbrg.dual-rcd-auto.f32.gz",
+      "threshold": 20
+    },
+    {
+      "scene": "small-gbrg",
+      "id": "rgb2l",
+      "method": "rgb2l",
+      "params": [],
+      "options": [],
+      "channels": 1,
+      "file": "small-gbrg.rgb2l.f32.gz",
+      "input": "small-gbrg.amaze.f32.gz"
+    },
+    {
+      "scene": "small-gbrg",
+      "id": "blendmask-35",
+      "method": "blendmask",
+      "params": [
+        35,
+        0
+      ],
+      "options": [],
+      "channels": 1,
+      "file": "small-gbrg.blendmask-35.f32.gz",
+      "input": "small-gbrg.rgb2l.f32.gz",
+      "threshold": 35
+    },
+    {
+      "scene": "small-grbg",
+      "id": "amaze",
+      "method": "amaze",
+      "params": [],
+      "options": [],
+      "channels": 3,
+      "file": "small-grbg.amaze.f32.gz"
+    },
+    {
+      "scene": "small-grbg",
+      "id": "rcd",
+      "method": "rcd",
+      "params": [],
+      "options": [],
+      "channels": 3,
+      "file": "small-grbg.rcd.f32.gz"
+    },
+    {
+      "scene": "small-grbg",
+      "id": "vng4",
+      "method": "vng4",
+      "params": [],
+      "options": [],
+      "channels": 3,
+      "file": "small-grbg.vng4.f32.gz"
+    },
+    {
+      "scene": "small-grbg",
+      "id": "lmmse-2",
+      "method": "lmmse",
+      "params": [
+        2
+      ],
+      "options": [],
+      "channels": 3,
+      "file": "small-grbg.lmmse-2.f32.gz"
+    },
+    {
+      "scene": "small-bggr",
+      "id": "amaze",
+      "method": "amaze",
+      "params": [],
+      "options": [],
+      "channels": 3,
+      "file": "small-bggr.amaze.f32.gz"
+    },
+    {
+      "scene": "small-bggr",
+      "id": "rcd",
+      "method": "rcd",
+      "params": [],
+      "options": [],
+      "channels": 3,
+      "file": "small-bggr.rcd.f32.gz"
+    },
+    {
+      "scene": "small-bggr",
+      "id": "vng4",
+      "method": "vng4",
+      "params": [],
+      "options": [],
+      "channels": 3,
+      "file": "small-bggr.vng4.f32.gz"
+    },
+    {
+      "scene": "small-bggr",
+      "id": "lmmse-2",
+      "method": "lmmse",
+      "params": [
+        2
+      ],
+      "options": [],
+      "channels": 3,
+      "file": "small-bggr.lmmse-2.f32.gz"
+    }
+  ]
+}
