@@ -54,7 +54,7 @@ export const SETTINGS_FIELDS: SettingsField[] = [
     type: "select",
     default: DEFAULT_OPTIONS.method,
     options: METHODS.map((value) => ({ value, label: METHOD_LABELS[value] })),
-    hint: "How each pixel's two missing colours are worked out from its neighbours. A two-method choice keeps the first on detail and VNG4 on flat areas.",
+    hint: "How the demosaic works out each pixel's two missing colours from its neighbours. A two-method choice keeps the first on detail and VNG4 on flat areas.",
   },
   {
     key: SETTING.lmmseSteps,
@@ -71,7 +71,7 @@ export const SETTINGS_FIELDS: SettingsField[] = [
     label: "Auto threshold",
     type: "boolean",
     default: DEFAULT_OPTIONS.autoThreshold,
-    hint: "Two-method choices only. Measure the contrast threshold from the photo's flattest area.",
+    hint: "Two-method choices only. Measure the contrast threshold between the two demosaic methods from the photo's flattest area.",
   },
   {
     key: SETTING.contrast,
@@ -81,7 +81,7 @@ export const SETTINGS_FIELDS: SettingsField[] = [
     min: 0,
     max: 100,
     step: 1,
-    hint: "Two-method choices with Auto threshold off. Areas below this contrast get VNG4; 0 uses the first method everywhere.",
+    hint: "Two-method choices with Auto threshold off. Areas below this contrast get the VNG4 demosaic; 0 uses the first method everywhere.",
   },
 ];
 

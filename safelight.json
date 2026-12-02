@@ -1,7 +1,7 @@
 {
   "id": "demosaic",
   "name": "Demosaic",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Opens Bayer RAW files with the demosaic method you pick: AMaZE, RCD, LMMSE or VNG4, or a dual method that keeps AMaZE or RCD on detail and VNG4 on flat areas, split by a contrast threshold.",
   "author": "Anthony Reimche",
   "main": "dist/index.js",

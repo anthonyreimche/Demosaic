@@ -44,3 +44,14 @@ describe("optionsSignature", () => {
     expect(new Set(METHODS.map((method) => sig({ method }))).size).toBe(METHODS.length);
   });
 });
+
+describe("SETTINGS_FIELDS in the Preferences search", () => {
+  // Safelight 3.2.8 shows a field under a search only when its own label, hint
+  // or option labels hold the query; the section title and keywords don't count.
+  const terms = (f: (typeof SETTINGS_FIELDS)[number]) =>
+    [f.label, f.hint ?? "", ...(f.type === "select" ? f.options.map((o) => o.label) : [])].join(" ").toLowerCase();
+
+  it("finds every field by the section's name", () => {
+    expect(SETTINGS_FIELDS.filter((f) => !terms(f).includes("demosaic")).map((f) => f.key)).toEqual([]);
+  });
+});

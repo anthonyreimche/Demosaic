@@ -1,7 +1,7 @@
 {
   "name": "safelight-demosaic",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Demosaic extension for Safelight: opens Bayer RAW files with AMaZE, RCD, LMMSE, VNG4 or a dual method, ported from RawTherapee.",
   "type": "module",
   "scripts": {

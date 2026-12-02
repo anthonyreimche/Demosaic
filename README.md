@@ -2,7 +2,7 @@
 
 A Safelight extension that opens Bayer RAW files with the demosaic method you pick.
 
-A camera's sensor sees each pixel through one colour filter: red, green or blue. Demosaicing works out the other two colours of every pixel from its neighbours, and how it does that decides how fine detail, edges and noise look. Safelight's own decoder uses one method; this extension lets you choose among the ones RawTherapee offers, with the same results.
+A camera's sensor sees each pixel through one colour filter: red, green or blue. Demosaicing works out the other two colours of every pixel from its neighbours, and how it does that decides how fine detail, edges and noise look. Safelight's own decoder uses one method; this extension lets you choose among AMaZE, RCD, LMMSE, VNG4 and two dual methods, ported from the code listed in Credits.
 
 Needs Safelight 3.2.8 or later.
 
@@ -31,9 +31,9 @@ Grid thumbnails need no demosaic: like Safelight's own decoder, the extension bi
 
 ## Accuracy
 
-Each method is a port of RawTherapee 5.13's own code (see Credits). It is checked against RawTherapee's C++ functions, built from its source, on test images: the same input gives the same output to float rounding.
+Each method is a port of the code listed in Credits. It is checked against that code's own C++ functions, built from its source, on test images: the same input gives the same output to float rounding.
 
-RawTherapee's own releases run a faster variant of the same code. It gives the same RCD, VNG4 and LMMSE, but its AMaZE reads some neighbouring pixels one pixel pair off where the algorithm names them, so its AMaZE differs a little. This extension follows the algorithm as written.
+The upstream's release builds run a faster variant of the same code. It gives the same RCD, VNG4 and LMMSE, but its AMaZE reads some neighbouring pixels one pixel pair off where the algorithm names them, so its AMaZE differs a little. This extension follows the algorithm as written.
 
 The black level, white level, white balance, colour matrix and highlight handling follow Safelight's own decode of the same file, since LibRaw reads the sensor data for both. So apart from the demosaic, a photo looks as it does without the extension.
 
@@ -59,6 +59,6 @@ Sensor data is read with [LibRaw](https://www.libraw.org/) (LGPL-2.1 or CDDL-1.0
 
 ## Development
 
-`npm run check` typechecks, builds and runs the unit tests. `test/oracle` builds RawTherapee's functions into a reference program and makes the test fixtures; see its README.
+`npm run check` typechecks, builds and runs the unit tests. `test/oracle` builds the upstream functions (see Credits) into a reference program and makes the test fixtures; see its README.
 
 Licensed under the GNU GPL v3 or later.

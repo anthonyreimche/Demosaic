@@ -336,7 +336,7 @@ var me = "demosaic", A = [
 			value: e,
 			label: he[e]
 		})),
-		hint: "How each pixel's two missing colours are worked out from its neighbours. A two-method choice keeps the first on detail and VNG4 on flat areas."
+		hint: "How the demosaic works out each pixel's two missing colours from its neighbours. A two-method choice keeps the first on detail and VNG4 on flat areas."
 	},
 	{
 		key: M.lmmseSteps,
@@ -353,7 +353,7 @@ var me = "demosaic", A = [
 		label: "Auto threshold",
 		type: "boolean",
 		default: j.autoThreshold,
-		hint: "Two-method choices only. Measure the contrast threshold from the photo's flattest area."
+		hint: "Two-method choices only. Measure the contrast threshold between the two demosaic methods from the photo's flattest area."
 	},
 	{
 		key: M.contrast,
@@ -363,7 +363,7 @@ var me = "demosaic", A = [
 		min: 0,
 		max: 100,
 		step: 1,
-		hint: "Two-method choices with Auto threshold off. Areas below this contrast get VNG4; 0 uses the first method everywhere."
+		hint: "Two-method choices with Auto threshold off. Areas below this contrast get the VNG4 demosaic; 0 uses the first method everywhere."
 	}
 ], N = (e) => typeof e == "string" && A.includes(e), P = (e) => e === "amaze-vng4" || e === "rcd-vng4";
 function F(e, t, n, r) {
@@ -671,7 +671,7 @@ var Fe = (e) => ({
 	run: Pe
 }), Ie = 400;
 function $(e) {
-	return `1.0.0+${e}`;
+	return `1.0.1+${e}`;
 }
 function Le(e, t = Fe(e)) {
 	e.registerSettings({
