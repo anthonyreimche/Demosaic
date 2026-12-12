@@ -671,7 +671,7 @@ var Fe = (e) => ({
 	run: Pe
 }), Ie = 400;
 function $(e) {
-	return `1.0.1+${e}`;
+	return `1.1.0+${e}`;
 }
 function Le(e, t = Fe(e)) {
 	e.registerSettings({

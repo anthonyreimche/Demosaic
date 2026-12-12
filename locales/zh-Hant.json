@@ -1,0 +1,17 @@
+{
+  "Demosaic": "去馬賽克",
+  "Method": "方法",
+  "AMaZE": "AMaZE",
+  "RCD": "RCD",
+  "LMMSE": "LMMSE",
+  "VNG4": "VNG4",
+  "AMaZE + VNG4": "AMaZE + VNG4",
+  "RCD + VNG4": "RCD + VNG4",
+  "How the demosaic works out each pixel's two missing colours from its neighbours. A two-method choice keeps the first on detail and VNG4 on flat areas.": "去馬賽克如何根據相鄰像素推算每個像素缺少的兩種顏色。雙方法選項在細節處使用第一種方法，在平坦區域使用 VNG4。",
+  "LMMSE enhancement steps": "LMMSE 增強步數",
+  "LMMSE only. More steps smooth away more demosaic artifacts, and some fine detail with them.": "僅限 LMMSE。步數越多，消除的去馬賽克瑕疵越多，部分細微細節也會隨之消失。",
+  "Auto threshold": "自動臨界值",
+  "Two-method choices only. Measure the contrast threshold between the two demosaic methods from the photo's flattest area.": "僅限雙方法選項。根據相片最平坦的區域測量兩種去馬賽克方法之間的對比臨界值。",
+  "Contrast threshold": "對比臨界值",
+  "Two-method choices with Auto threshold off. Areas below this contrast get the VNG4 demosaic; 0 uses the first method everywhere.": "適用於關閉自動臨界值的雙方法選項。對比低於此值的區域使用 VNG4 去馬賽克；0 表示所有區域都使用第一種方法。"
+}

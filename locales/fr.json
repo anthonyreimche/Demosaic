@@ -1,0 +1,17 @@
+{
+  "Demosaic": "Dématriçage",
+  "Method": "Méthode",
+  "AMaZE": "AMaZE",
+  "RCD": "RCD",
+  "LMMSE": "LMMSE",
+  "VNG4": "VNG4",
+  "AMaZE + VNG4": "AMaZE + VNG4",
+  "RCD + VNG4": "RCD + VNG4",
+  "How the demosaic works out each pixel's two missing colours from its neighbours. A two-method choice keeps the first on detail and VNG4 on flat areas.": "Comment le dématriçage déduit les deux couleurs manquantes de chaque pixel à partir de ses voisins. Un choix à deux méthodes applique la première aux détails et VNG4 aux zones uniformes.",
+  "LMMSE enhancement steps": "Étapes d'amélioration LMMSE",
+  "LMMSE only. More steps smooth away more demosaic artifacts, and some fine detail with them.": "LMMSE uniquement. Plus d'étapes atténuent davantage d'artefacts de dématriçage, et une partie des détails fins avec eux.",
+  "Auto threshold": "Seuil auto",
+  "Two-method choices only. Measure the contrast threshold between the two demosaic methods from the photo's flattest area.": "Choix à deux méthodes uniquement. Mesure le seuil de contraste entre les deux méthodes de dématriçage dans la zone la plus uniforme de la photo.",
+  "Contrast threshold": "Seuil de contraste",
+  "Two-method choices with Auto threshold off. Areas below this contrast get the VNG4 demosaic; 0 uses the first method everywhere.": "Choix à deux méthodes, Seuil auto désactivé. Les zones sous ce contraste reçoivent le dématriçage VNG4 ; 0 applique la première méthode partout."
+}

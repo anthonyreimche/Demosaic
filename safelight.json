@@ -1,7 +1,7 @@
 {
   "id": "demosaic",
   "name": "Demosaic",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Opens Bayer RAW files with the demosaic method you pick: AMaZE, RCD, LMMSE or VNG4, or a dual method that keeps AMaZE or RCD on detail and VNG4 on flat areas, split by a contrast threshold.",
   "author": "Anthony Reimche",
   "main": "dist/index.js",
@@ -9,5 +9,8 @@
   "categories": ["Develop", "Detail"],
   "keywords": ["demosaic", "debayer", "AMaZE", "RCD", "LMMSE", "VNG4", "dual demosaic", "Bayer", "decoder", "RAW"],
   "repository": "anthonyreimche/Demosaic",
-  "minAppVersion": "3.2.8"
+  "minAppVersion": "3.2.11",
+  "languages": {
+    "available": ["fr", "de", "zh-Hans", "zh-Hant"]
+  }
 }

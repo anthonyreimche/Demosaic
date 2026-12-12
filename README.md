@@ -29,6 +29,10 @@ It reads cameras with an ordinary Bayer filter. Fujifilm X-Trans and SuperCCD fi
 
 Grid thumbnails need no demosaic: like Safelight's own decoder, the extension bins each 2x2 block of the sensor for them.
 
+## Languages
+
+From 1.1.0, on Safelight 3.2.11 or newer, Preferences ▸ Extensions ▸ Demosaic follows Safelight's language: English, French, German, Simplified Chinese and Traditional Chinese. The translations are in `locales/`, keyed by the English text. The method names (AMaZE, RCD, LMMSE, VNG4) stay as they are in every language.
+
 ## Accuracy
 
 Each method is a port of the code listed in Credits. It is checked against that code's own C++ functions, built from its source, on test images: the same input gives the same output to float rounding.
